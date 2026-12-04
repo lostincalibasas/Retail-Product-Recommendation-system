@@ -27,7 +27,7 @@ count (2026-10-24), not commercial uplift. A 2.21× NDCG ratio corresponds to ab
 > **Demo availability:** datasets, models and snapshots are ignored by Git, and
 > **no downloadable frozen model/demo bundle is currently provided**. A fresh
 > clone cannot run inference without separately supplied artifacts. Docker
-> execution and clean-machine reproducibility remain unverified.
+
 
 ## Architecture
 
@@ -364,29 +364,6 @@ Further records: [ingestion](reports/data_exploration.md),
   installation and Linux container, and consider further explainability. These
   are future tasks, not implemented or validated capabilities.
 
-### Docker — configuration only, execution unverified
-
-The image requires the same five local serving artifacts before building; it
-does not download them. It packages FastAPI, not Streamlit or the product catalog,
-so product metadata is null. The earlier reduced-bundle check used Windows
-Python, not Docker. See the [Docker checkpoint](reports/phase5_docker_checkpoint.md).
-
-With Docker Desktop's Linux engine available, the following commands remain
-**unverified execution steps**. Ensure host port 8000 is free first:
-
-```powershell
-docker version
-docker build --platform linux/amd64 -t retail-recs-demo:phase5 .
-docker run --detach --rm --name retail-recs-demo -p 127.0.0.1:8000:8000 retail-recs-demo:phase5
-docker logs retail-recs-demo
-# After startup completes:
-.\.venv-phase2\python.exe -B scripts/verify_api_demo.py --url http://127.0.0.1:8000
-docker stop retail-recs-demo
-```
-
-`--rm` removes the stopped container. Linux dependency installation, runtime
-permissions and cross-platform score parity have not been established.
-
 ## Dataset attribution and licensing
 
 Dataset: [Dunnhumby Complete Journey](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey).
@@ -397,5 +374,3 @@ terms and publication of the existing household-level diagnostic examples before
 distributing data or derived snapshots. Dataset terms are separate from source-code
 licensing and third-party dependency licenses.
 
-**No source-code license has been approved or added.** MIT remains a recommendation
-for the author's own code, not an adopted license.
